@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EV Finance - My Money</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff;padding-bottom:90px}
 .top{padding:25px 20px;background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:2px solid #f59e0b}
@@ -137,6 +139,9 @@ function show(){
   document.getElementById('vAll').innerHTML = all || 'No records yet';
 }
 show();
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 </script>
 </body>
   </html>
