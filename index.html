@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16834a">
+<title>EV Financial Manager</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#17251c}
+header{background:#16834a;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 5px}
+header p{margin:0;font-size:13px}
+main{padding:16px;max-width:750px;margin:auto}
+h3{margin:20px 0 12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:white;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0000000b}
+.card small{color:#68776d}
+.amount{font-size:21px;font-weight:bold;margin-top:9px}
+.green{color:#16834a}
+.red{color:#d44747}
+.panel{background:white;padding:16px;border-radius:14px;margin:12px 0}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #dce5df;border-radius:9px;font-size:15px;background:white}
+button{border:0;border-radius:9px;padding:12px;background:#16834a;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e7f3eb;color:#16834a}
+button.danger{background:#c94343}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+nav button{white-space:nowrap;padding:11px 13px}
+nav button.active{background:#125f36}
+.section{display:none}
+.section.active{display:block}
+.item{padding:12px 0;border-bottom:1px solid #edf0ed}
+.item:last-child{border:0}
+.item strong{display:block}
+.muted{color:#758078;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.full{width:100%;margin-top:8px}
+.progress{height:9px;background:#e6eee8;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:#16834a}
+footer{text-align:center;padding:25px;color:#78847c;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>EV Financial Manager</h2>
+<p>Finance, Planning & Business Management</p>
+</header>
+
+<main>
+<nav>
+<button class="active" onclick="show('dashboard',this)">Dashboard</button>
+<button onclick="show('transactions',this)">Transactions</button>
+<button onclick="show('savings',this)">Savings</button>
+<button onclick="show('business',this)">Business</button>
+<button onclick="show('assets',this)">Assets</button>
+<button onclick="show('reports',this)">Reports</button>
+</nav>
+
+<section id="dashboard" class="section active">
+<h3>Financial Overview</h3>
+<div class="cards">
+<div class="card"><small>Total Income</small><div class="amount green" id="incomeTotal">0</div></div>
+<div class="card"><small>Total Expenses</small><div class="amount red" id="expenseTotal">0</div></div>
+<div class="card"><small>Available Balance</small><div class="amount" id="balanceTotal">0</div></div>
+<div class="card"><small>Total Savings</small><div class="amount green" id="savingsTotal">0</div></div>
+</div>
+<div class="panel">
+<h3>Welcome to your financial manager</h3>
+<p class="muted">Track your money, plan your future and monitor your businesses in one place.</p>
+</div>
+<h3>Recent Transactions</h3>
+<div class="panel" id="recent">No transactions yet.</div>
+</section>
+
+<section id="transactions" class="section">
+<h3>Record a Transaction</h3>
+<div class="panel">
+<label>Description</label>
+<input id="description" placeholder="e.g. Salary, food, transport">
+<label>Amount (SSP)</label>
+<input id="amount" type="number" min="0" placeholder="Enter amount">
+<label>Transaction type</label>
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+<button class="full" onclick="addTransaction()">Save Transaction</button>
+</div>
+<h3>All Transactions</h3>
+<div class="panel" id="transactionList">No transactions yet.</div>
+</section>
+
+<section id="savings" class="section">
+<h3>Savings & Emergency Fund</h3>
+<div class="panel">
+<label>Savings goal name</label>
+<input id="goalName" placeholder="e.g. Emergency Fund">
+<label>Target amount (SSP)</label>
+<input id="goalTarget" type="number" min="1" placeholder="Target amount">
+<label>Amount saved (SSP)</label>
+<input id="goalSaved" type="number" min="0" placeholder="Amount saved">
+<button class="full" onclick="addGoal()">Save Goal</button>
+</div>
+<div class="panel" id="goalList">No savings goals yet.</div>
+</section>
+
+<section id="business" class="section">
+<h3>Business Management</h3>
+<div class="panel">
+<input id="businessName" placeholder="Business name">
+<input id="businessCapital" type="number" min="0" placeholder="Starting capital (SSP)">
+<input id="businessProfit" type="number" min="0" placeholder="Profit earned (SSP)">
+<button class="full" onclick="addBusiness()">Add Business</button>
+</div>
+<div class="panel" id="businessList">No businesses added yet.</div>
+</section>
+
+<section id="assets" class="section">
+<h3>My Assets</h3>
+<div class="panel">
+<input id="assetName" placeholder="Asset name (e.g. Land, vehicle)">
+<input id="assetValue" type="number" min="0" placeholder="Estimated value (SSP)">
+<button class="full" onclick="addAsset()">Add Asset</button>
+</div>
+<div class="panel" id="assetList">No assets added yet.</div>
+</section>
+
+<section id="reports" class="section">
+<h3>Financial Reports</h3>
+<div class="panel">
+<p>Total income: <strong id="reportIncome">0 SSP</strong></p>
+<p>Total expenses: <strong id="reportExpense">0 SSP</strong></p>
+<p>Balance: <strong id="reportBalance">0 SSP</strong></p>
+<p>Savings: <strong id="reportSavings">0 SSP</strong></p>
+<p>Business capital: <strong id="reportCapital">0 SSP</strong></p>
+<p>Asset value: <strong id="reportAssets">0 SSP</strong></p>
+<button class="full" onclick="backup()">Download Data Backup</button>
+<button class="full secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restore(event)">
+</div>
+</section>
+</main>
+<footer>EV Financial Manager © 2026<br>Plan wisely. Build your future.</footer>
+
+<script>
+let data=JSON.parse(localStorage.getItem('evFinanceData')||'{"transactions":[],"goals":[],"businesses":[],"assets":[]}');
+
+function save(){
+localStorage.setItem('evFinanceData',JSON.stringify(data));
+render();
+}
+function money(n){
+return Number(n||0).toLocaleString('en-US')+' SSP';
+}
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+render();
+}
+function addTransaction(){
+let desc=document.getElementById('description').value.trim();
+let amount=Number(document.getElementById('amount').value);
+let type=document.getElementById('type').value;
+if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount.');
+data.transactions.unshift({desc,amount,type,date:new Date().toLocaleDateString()});
+document.getElementById('description').value='';
+document.getElementById('amount').value='';
+save();
+}
+function addGoal(){
+let name=document.getElementById('goalName').value.trim();
+let target=Number(document.getElementById('goalTarget').value);
+let saved=Number(document.getElementById('goalSaved').value);
+if(!name||!Number.isFinite(target)||target<=0||!Number.isFinite(saved)||saved<0)return alert('Enter valid savings details.');
+data.goals.push({name,target,saved});
+save();
+}
+function addBusiness(){
+let name=document.getElementById('businessName').value.trim();
+let capital=Number(document.getElementById('businessCapital').value);
+let profit=Number(document.getElementById('businessProfit').value);
+if(!name||!Number.isFinite(capital)||capital<0||!Number.isFinite(profit)||profit<0)return alert('Enter valid business details.');
+data.businesses.push({name,capital,profit});
+save();
+}
+function addAsset(){
+let name=document.getElementById('assetName').value.trim();
+let value=Number(document.getElementById('assetValue').value);
+if(!name||!Number.isFinite(value)||value<0)return alert('Enter a valid asset and value.');
+data.assets.push({name,value});
+save();
+}
+function removeItem(type,index){
+if(confirm('Delete this record?')){
+data[type].splice(index,1);
+save();
+}
+}
+function render(){
+let income=data.transactions.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0);
+let expense=data.transactions.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+let savings=data.goals.reduce((a,x)=>a+x.saved,0);
+let capital=data.businesses.reduce((a,x)=>a+x.capital,0);
+let assets=data.assets.reduce((a,x)=>a+x.value,0);
+document.getElementById('incomeTotal').textContent=money(income);
+document.getElementById('expenseTotal').textContent=money(expense);
+document.getElementById('balanceTotal').textContent=money(income-expense);
+document.getElementById('savingsTotal').textContent=money(savings);
+document.getElementById('reportIncome').textContent=money(income);
+document.getElementById('reportExpense').textContent=money(expense);
+document.getElementById('reportBalance').textContent=money(income-expense);
+document.getElementById('reportSavings').textContent=money(savings);
+document.getElementById('reportCapital').textContent=money(capital);
+document.getElementById('reportAssets').textContent=money(assets);
+
+let tx=data.transactions.map((x,i)=>`<div class="item row"><div><strong>${escapeHTML(x.desc)}</strong><span class="muted">${x.date}</span></div><div><strong class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'-'}${money(x.amount)}</strong><button class="danger" onclick="removeItem('transactions',${i})">Delete</button></div></div>`).join('');
+document.getElementById('transactionList').innerHTML=tx||'No transactions yet.';
+document.getElementById('recent').innerHTML=tx?data.transactions.slice(0,4).map(x=>`<div class="item row"><span>${escapeHTML(x.desc)}</span><strong class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'-'}${money(x.amount)}</strong></div>`).join(''):'No transactions yet.';
+
+document.getElementById('goalList').innerHTML=data.goals.map((x,i)=>`<div class="item"><div class="row"><strong>${escapeHTML(x.name)}</strong><button class="danger" onclick="removeItem('goals',${i})">Delete</button></div><p>${money(x.saved)} / ${money(x.target)}</p><div class="progress"><span style="width:${Math.min(100,x.saved/x.target*100)}%"></span></div></div>`).join('')||'No savings goals yet.';
+
+document.getElementById('businessList').innerHTML=data.businesses.map((x,i)=>`<div class="item"><div class="row"><strong>${escapeHTML(x.name)}</strong><button class="danger" onclick="removeItem('businesses',${i})">Delete</button></div><p>Capital: ${money(x.capital)}</p><p>Profit: ${money(x.profit)}</p></div>`).join('')||'No businesses added yet.';
+
+document.getElementById('assetList').innerHTML=data.assets.map((x,i)=>`<div class="item row"><div><strong>${escapeHTML(x.name)}</strong>${money(x.value)}</div><button class="danger" onclick="removeItem('assets',${i})">Delete</button></div>`).join('')||'No assets added yet.';
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function backup(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;a.download='EV-Financial-Backup.json';a.click();
+URL.revokeObjectURL(url);
+}
+function restore(event){
+let file=event.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let d=JSON.parse(reader.result);
+if(!d||!['transactions','goals','businesses','assets'].every(k=>Array.isArray(d[k])))throw Error();
+data=d;save();alert('Backup restored successfully.');
+}catch(e){alert('Invalid backup file.');}
+event.target.value='';
+};
+reader.readAsText(file);
+}
+render();
+</script>
+</body>
+</html>
