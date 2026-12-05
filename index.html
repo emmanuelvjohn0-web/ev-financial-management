@@ -1,146 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EV Financial Manager</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f7a4a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Finance</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:#eef5ef;padding-bottom:90px}
-.header{background:linear-gradient(135deg,#0a8a4d,#0f9a55);color:#fff;padding:22px 18px 28px;border-radius:0 0 28px 28px}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.top h1{font-size:21px;line-height:1.1}
-.top p{font-size:12px;opacity:.85;margin-top:4px}
-.set{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 12px;border-radius:20px;font-size:13px}
-.bal{margin-top:18px}
-.bal small{opacity:.85}
-.bal h2{font-size:38px;margin:4px 0 6px}
-.bal p{font-size:12px;opacity:.85}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
-.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.card small{color:#666;font-size:12px}
-.card b{display:block;font-size:19px;margin-top:6px}
-.green{color:#0f8a4d}.red{color:#e11d48}.dark{color:#111}
-.section{padding:2px 16px}
-.section h3{font-size:17px;margin:14px 0 12px}
-.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.act{background:#e6f7ec;border:0;border-radius:12px;padding:13px 4px;font-weight:700;color:#0a6b3a;font-size:13px}
-.act:nth-child(2){background:#eef2e6;color:#4a5a3a}
-.list{background:#fff;border-radius:16px;padding:18px;text-align:center;color:#777;font-size:14px;line-height:1.4}
-.prog{background:#fff;border-radius:16px;padding:16px}
-.prog-top{display:flex;justify-content:space-between;align-items:center}
-.pill{background:#e6f7ec;color:#0a6b3a;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.bar{height:8px;background:#e5e7eb;border-radius:99px;margin:12px 0 8px;overflow:hidden}
-.fill{height:100%;background:#0f9a55;width:0%}
-.prog small{color:#777}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(6,1fr);padding:10px 0 14px;border-top:1px solid #eee;text-align:center}
-.nav button{background:none;border:0;font-size:11px;color:#666}
-.nav button.active{color:#0f8a4d;font-weight:700}
-.nav span{display:block;font-size:18px}
-.page{display:none;padding:0 16px}.page.active{display:block}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px;background:#fff}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f9a55;color:#fff;font-weight:800;font-size:15px;margin-top:8px}
-.item{display:flex;justify-content:space-between;background:#fff;padding:13px;border-radius:12px;margin-bottom:8px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;padding-bottom:80px}
+.top{background:#0f766e;color:#fff;padding:22px 18px 28px;border-radius:0 0 24px 24px}
+.top h2{margin:0;font-size:22px}
+.top p{margin:4px 0 0;opacity:.9;font-size:13px}
+.balance{background:#fff;color:#111;border-radius:16px;padding:16px;margin:-10px 14px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.balance small{color:#666}
+.balance b{font-size:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card small{color:#666}
+.card b{font-size:19px;display:block;margin-top:4px}
+.section{padding:0 14px}
+.btn-row{display:flex;gap:10px;padding:10px 14px}
+.btn-row button{flex:1;padding:12px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:bold}
+.btn-row button:nth-child(2){background:#dc2626}
+.list{background:#fff;border-radius:16px;padding:12px;margin:10px 14px}
+.list div{padding:8px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.bigbtn{width:calc(100% - 28px);margin:10px 14px;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-weight:bold;font-size:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.nav button{border:0;background:none;font-size:12px;color:#666}
+.nav button.active{color:#0f766e;font-weight:bold}
+.page{padding:14px}
+.page h2{margin:5px 0 15px}
 </style>
 </head>
 <body>
 
-<div class="header" id="mainHeader">
-  <div class="top"><div><h1>EV Financial Manager</h1><p>Your money. Your plans. Your future.</p></div><button class="set" onclick="showPage('settings')">⚙ Settings</button></div>
-  <div class="bal"><small>Available balance</small><h2>SSP <span id="balance">0</span></h2><p>Income minus recorded expenses</p></div>
-</div>
-
 <div id="homePage">
+<div class="top">
+<h2>EV Financial Manager</h2>
+<p>Good afternoon, Mr Evayo</p>
+</div>
+<div class="balance"><small>Available balance</small><br><b id="bal">SSP 0</b><p style="margin:8px 0 0;font-size:13px;color:#666">Emergency fund <span id="emg">0%</span></p></div>
 <div class="grid">
-  <div class="card"><small>Total income</small><b class="green">SSP <span id="income">0</span></b></div>
-  <div class="card"><small>Total expenses</small><b class="red">SSP <span id="expense">0</span></b></div>
-  <div class="card"><small>Savings recorded</small><b class="dark">SSP <span id="saved">0</span></b></div>
-  <div class="card"><small>Net worth estimate</small><b class="dark">SSP <span id="net">0</span></b></div>
+<div class="card"><small>Total income</small><b id="inc">SSP 0</b></div>
+<div class="card"><small>Total expenses</small><b id="exp">SSP 0</b></div>
+<div class="card"><small>Total savings</small><b id="sav">SSP 0</b></div>
+<div class="card"><small>Net worth</small><b id="net">SSP 0</b></div>
 </div>
-<div class="section"><h3>Quick actions</h3><div class="actions">
-<button class="act" onclick="showPage('add');setType('Income')">+ Income</button>
-<button class="act" onclick="showPage('add');setType('Expense')">— Expense</button>
-<button class="act" onclick="showPage('add');setType('Saving')">♻ Save money</button>
-</div></div>
-<div class="section"><h3>Recent activity</h3><div class="list" id="recent">No transactions yet. Add your first income or expense.</div></div>
-<div class="section"><h3></h3><div class="prog"><div class="prog-top"><b>Emergency fund progress</b><span class="pill" id="emPct">0%</span></div><div class="bar"><div class="fill" id="emFill"></div></div><small>Set a target in Savings.</small></div></div>
+<div class="btn-row"><button onclick="showPage('add')">+ Add</button><button onclick="showPage('records')">Records</button></div>
+<div class="section"><b>Recent Activity</b></div>
+<div class="list" id="recent"><div>No transactions yet</div></div>
 </div>
 
-<div id="addPage" class="page" style="padding-top:16px">
-<h3>Add Transaction</h3>
-<select id="type"><option>Income</option><option>Expense</option><option>Saving</option></select>
-<input id="amount" type="number" placeholder="Amount in SSP">
-<input id="note" placeholder="Note e.g. Salary, Food, Transport">
-<button class="btn" onclick="addTx()">Save Transaction</button>
-<button class="btn" style="background:#eee;color:#333" onclick="showPage('home')">Cancel</button>
+<div id="addPage" class="page" style="display:none">
+<h2>Add Transaction</h2>
+<select id="type"><option value="income">Income</option><option value="expense">Expense</option><option value="saving">Saving</option></select>
+<input id="desc" placeholder="Description e.g. Salary / Food">
+<input id="amt" type="number" placeholder="Amount SSP">
+<button class="bigbtn" onclick="addTx()">Save Transaction</button>
+<button class="bigbtn" style="background:#666" onclick="showPage('home')">Back Home</button>
 </div>
 
-<div id="recordsPage" class="page" style="padding-top:16px"><h3>Records</h3><div id="recordsList"></div></div>
-<div id="savingsPage" class="page" style="padding-top:16px"><h3>Savings</h3><input id="goal" type="number" placeholder="Emergency fund target SSP"><button class="btn" onclick="saveGoal()">Save Target</button><div id="savingsList" style="margin-top:12px"></div></div>
-<div id="businessPage" class="page" style="padding-top:16px"><h3>Business</h3><p style="color:#666;margin-top:8px">Track your business income & expenses here. Use Records to add them.</p><div id="bizList" style="margin-top:12px"></div></div>
-<div id="assetsPage" class="page" style="padding-top:16px"><h3>Assets</h3><input id="assetName" placeholder="Asset name e.g. Phone, Land"><input id="assetVal" type="number" placeholder="Value SSP"><button class="btn" onclick="addAsset()">Add Asset</button><div id="assetList" style="margin-top:12px"></div></div>
-<div id="reportsPage" class="page" style="padding-top:16px"><h3>Reports</h3><div class="card" style="margin-top:12px"><small>Total Income</small><b class="green" id="rInc">SSP 0</b></div><div class="card" style="margin-top:10px"><small>Total Expense</small><b class="red" id="rExp">SSP 0</b></div><div class="card" style="margin-top:10px"><small>Balance</small><b id="rBal">SSP 0</b></div></div>
-<div id="settingsPage" class="page" style="padding-top:16px"><h3>Settings</h3><p style="color:#666">Currency: SSP - South Sudanese Pound<br><br>Your data is saved on your phone.</p><button class="btn" style="background:#fee2e2;color:#991b1b" onclick="clearAll()">Clear All Data</button></div>
+<div id="recordsPage" class="page" style="display:none">
+<h2>Records</h2>
+<div class="list" id="allList"><div>No records yet</div></div>
+<button class="bigbtn" onclick="showPage('home')">Back Home</button>
+</div>
 
-<nav class="nav">
-<button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
-<button onclick="showPage('records',this)"><span>+</span>Records</button>
-<button onclick="showPage('savings',this)"><span>♻</span>Savings</button>
-<button onclick="showPage('business',this)"><span>▣</span>Business</button>
-<button onclick="showPage('assets',this)"><span>◇</span>Assets</button>
-<button onclick="showPage('reports',this)"><span>☰</span>Reports</button>
-</nav>
+<div id="savingsPage" class="page" style="display:none">
+<h2>Savings</h2>
+<div class="card"><small>Total Savings</small><b id="sav2">SSP 0</b></div>
+<br><div class="card">Emergency Fund: <b id="emg2">0%</b><br><small>Goal: SSP 100,000</small></div>
+<button class="bigbtn" onclick="showPage('home')">Back Home</button>
+</div>
+
+<div id="reportsPage" class="page" style="display:none">
+<h2>Reports</h2>
+<div class="card">Income: <b id="inc2">SSP 0</b></div><br>
+<div class="card">Expenses: <b id="exp2">SSP 0</b></div><br>
+<div class="card">Savings: <b id="sav3">SSP 0</b></div>
+<button class="bigbtn" onclick="exportCSV()">Export CSV</button>
+<button class="bigbtn" style="background:#666" onclick="showPage('home')">Back Home</button>
+</div>
+
+<div class="nav">
+<button class="active" onclick="showPage('home',this)">🏠<br>Home</button>
+<button onclick="showPage('records',this)">📋<br>Records</button>
+<button onclick="showPage('savings',this)">💰<br>Savings</button>
+<button onclick="showPage('reports',this)">📊<br>Reports</button>
+</div>
 
 <script>
-let tx=JSON.parse(localStorage.getItem('ev_tx')||'[]');
-let assets=JSON.parse(localStorage.getItem('ev_assets')||'[]');
-let goal=parseInt(localStorage.getItem('ev_goal')||'0');
-function save(){localStorage.setItem('ev_tx',JSON.stringify(tx));localStorage.setItem('ev_assets',JSON.stringify(assets));localStorage.setItem('ev_goal',goal)}
-function setType(t){document.getElementById('type').value=t}
+let txs=JSON.parse(localStorage.getItem('evtx')||'[]');
 function showPage(p,btn){
-document.getElementById('mainHeader').style.display=p=='home'?'block':'none';
-document.getElementById('homePage').style.display=p=='home'?'block':'none';
-['add','records'...
-['add','records','savings','business','assets','reports','settings'].forEach(id=>{
-let el=document.getElementById(id+'Page'); if(el) el.classList.toggle('active',id==p);
-});
-if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-render();
+['homePage','addPage','recordsPage','savingsPage','reportsPage'].forEach(id=>document.getElementById(id).style.display='none');
+let map={home:'homePage',add:'addPage',records:'recordsPage',savings:'savingsPage',reports:'reportsPage'};
+document.getElementById(map[p]).style.display='block';
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+window.scrollTo(0,0);
 }
 function addTx(){
-let amt=parseInt(document.getElementById('amount').value);let note=document.getElementById('note').value||document.getElementById('type').value;
-if(!amt) return alert('Enter amount');
-tx.unshift({type:document.getElementById('type').value,amt,note,date:new Date().toLocaleDateString()});
-document.getElementById('amount').value='';document.getElementById('note').value='';save();showPage('home');alert('Saved!');
+let d=document.getElementById('desc').value;
+let a=parseFloat(document.getElementById('amt').value);
+if(!d||!a) return alert('Fill description and amount');
+txs.push({type:document.getElementById('type').value,desc:d,amt:a,date:new Date().toLocaleDateString()});
+localStorage.setItem('evtx',JSON.stringify(txs));
+document.getElementById('desc').value='';document.getElementById('amt').value='';
+render();showPage('home');alert('Saved!');
 }
-function addAsset(){
-let n=document.getElementById('assetName').value;let v=parseInt(document.getElementById('assetVal').value||0);
-if(!n) return alert('Enter asset name'); assets.push({n,v});save();render();alert('Asset added');
-}
-function saveGoal(){goal=parseInt(document.getElementById('goal').value||0);save();render();alert('Target saved')}
-function clearAll(){if(confirm('Clear all?')){tx=[];assets=[];goal=0;save();render()}}
 function render(){
-let inc=0,exp=0,sav=0;tx.forEach(t=>{if(t.type=='Income')inc+=t.amt;if(t.type=='Expense')exp+=t.amt;if(t.type=='Saving')sav+=t.amt});
-let bal=inc-exp;let net=bal+sav+assets.reduce((a,b)=>a+b.v,0);
-document.getElementById('balance').textContent=bal.toLocaleString();
-document.getElementById('income').textContent=inc.toLocaleString();
-document.getElementById('expense').textContent=exp.toLocaleString();
-document.getElementById('saved').textContent=sav.toLocaleString();
-document.getElementById('net').textContent=net.toLocaleString();
-document.getElementById('rInc').textContent='SSP '+inc.toLocaleString();
-document.getElementById('rExp').textContent='SSP '+exp.toLocaleString();
-document.getElementById('rBal').textContent='SSP '+bal.toLocaleString();
-let pct=goal>0?Math.min(100,Math.round(sav/goal*100)):0;
-document.getElementById('emPct').textContent=pct+'%';document.getElementById('emFill').style.width=pct+'%';
-document.getElementById('goal').value=goal||'';
-document.getElementById('recent').innerHTML=tx.length?tx.slice(0,3).map(t=>`<div style="display:flex;justify-content:space-between;text-align:left;padding:8px 0;border-bottom:1px solid #eee"><span>${t.note}<br><small>${t.date} • ${t.type}</small></span><b>SSP ${t.amt.toLocaleString()}</b></div>`).join(''):'No transactions yet. Add your first income or expense.';
-document.getElementById('recordsList').innerHTML=tx.length?tx.map(t=>`<div class="item"><span>${t.note}<br><small>${t.date} • ${t.type}</small></span><b>SSP ${t.amt.toLocaleString()}</b></div>`).join(''):'<p style="color:#777">No records yet</p>';
-document.getElementById('savingsList').innerHTML=tx.filter(t=>t.type=='Saving').map(t=>`<div class="item"><span>${t.note}<br><small>${t.date}</small></span><b>SSP ${t.amt.toLocaleString()}</b></div>`).join('')||'<p style="color:#777">No savings yet</p>';
-document.getElementById('assetList').innerHTML=assets.map(a=>`<div class="item"><span>${a.n}</span><b>SSP ${a.v.toLocaleString()}</b></div>`).join('')||'<p style="color:#777">No assets yet</p>';
-}
-render();
-</script>
-</body>
-</html>
+let inc=0,exp=0,sav=0;
+txs.forEach(t=>{if(t.type=='income')inc+=t.amt;if(t.type=='expense')exp+=t.amt;if(t.type=='saving')sav+=t.amt});
+let bal=inc-exp+sav;
+let emg=Math.min(100,Math.round(sav/100000*100));
+['bal','inc','exp','sav','net'].forEach(()=>{});
+document.getElementById('bal').innerText='SSP '+bal.toLocaleString();
+document.getElementById('inc').innerText='SSP '+inc.toLocaleString();
+document.getElementById('exp').innerText='SSP '+exp.toLocaleString();
+document.getElementById('sav').innerText='SSP '+sav.toLocaleString();
+document.getElementById('net').innerText='SSP '+bal.toLocaleString();
+document.getElementById('emg').innerText=emg+'%';
+document.getElementById('sav2').innerText='SSP '+sav.toLocaleString();
+document.getElementById('emg2').innerText=emg+'%';
+document.getElementById('inc2').innerText='SSP '+inc.toLocaleString();
+document.getElementById('exp2').innerText='SSP '+exp.toLocaleString();
+document.getElementById('sav3').innerText='SSP '+sav.toLocaleString();
+let h=txs.slice(-5).reverse().map(t=>'<div><span>'+t.desc+'</
