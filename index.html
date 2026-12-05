@@ -47,7 +47,7 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;ma
 </head>
 <body>
 
-<div class="header">
+<div class="header" id="mainHeader">
   <div class="top"><div><h1>EV Financial Manager</h1><p>Your money. Your plans. Your future.</p></div><button class="set" onclick="showPage('settings')">⚙ Settings</button></div>
   <div class="bal"><small>Available balance</small><h2>SSP <span id="balance">0</span></h2><p>Income minus recorded expenses</p></div>
 </div>
@@ -100,7 +100,9 @@ let goal=parseInt(localStorage.getItem('ev_goal')||'0');
 function save(){localStorage.setItem('ev_tx',JSON.stringify(tx));localStorage.setItem('ev_assets',JSON.stringify(assets));localStorage.setItem('ev_goal',goal)}
 function setType(t){document.getElementById('type').value=t}
 function showPage(p,btn){
+document.getElementById('mainHeader').style.display=p=='home'?'block':'none';
 document.getElementById('homePage').style.display=p=='home'?'block':'none';
+['add','records'...
 ['add','records','savings','business','assets','reports','settings'].forEach(id=>{
 let el=document.getElementById(id+'Page'); if(el) el.classList.toggle('active',id==p);
 });
